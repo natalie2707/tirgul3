@@ -1,0 +1,25 @@
+#divDesign {color: purple;}
+.pic {
+    float: left; 
+    width: 300px;
+    margin-left: 10px;
+    font-size:  30px;
+}
+
+.clearfix { clear:both;}
+
+.div1 {
+    position: relative; background-color: coral; border: 2px;
+    display: inline-block;
+            padding: 5px;
+            font: size 30px;
+}
+
+.div2 {
+    position: absolute; background-color:aquamarine; border: 2px solid;
+}
+
+.div3 {
+    position: fixed; background-color:cornflowerblue; 
+    bottom: 10px; border: 2px solid; padding: 8px 12px;
+}

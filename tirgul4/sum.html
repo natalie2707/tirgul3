@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>סיכום שיעור 3 - CSS ומיקום</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+        }
+
+        h1, h2 {
+            color: #333;
+        }
+
+        section {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            background: #fafafa;
+        }
+
+        .example {
+            border: 1px dashed #999;
+            padding: 10px;
+            margin-top: 10px;
+            background: #fff;
+        }
+
+        /* ---------- block vs inline ---------- */
+
+        .block-demo p {
+            border: 1px solid #2196f3;
+            background: #e3f2fd;
+            margin: 5px 0;
+        }
+
+        .inline-demo a {
+            border: 1px solid #ff9800;
+            background: #fff3e0;
+            text-decoration: none;
+            margin-left: 5px;
+            padding: 2px 4px;
+        }
+
+        /* שינוי display של לינקים ל-block */
+        .block-links a {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* inline-block */
+        .inline-block-demo .ib {
+            display: inline-block;
+            width: 45%;
+            border: 1px solid #4caf50;
+            background: #e8f5e9;
+            margin: 3px 0;
+            padding: 5px;
+            box-sizing: border-box;
+        }
+
+        /* ---------- float & clear ---------- */
+
+        .float-demo {
+            direction: rtl;
+        }
+
+        .float-demo .img-box {
+            width: 120px;
+            height: 120px;
+            background: #f8bbd0;
+            border: 2px solid #e91e63;
+            float: right; /* נסי גם left */
+            margin: 0 0 10px 10px;
+            text-align: center;
+            padding-top: 40px;
+            box-sizing: border-box;
+            font-weight: bold;
+        }
+
+        .float-demo p {
+            margin: 0 0 10px 0;
+        }
+
+        .clear {
+            clear: both;
+        }
+
+        /* ---------- position: relative / absolute / fixed ---------- */
+
+        .position-relative-demo .container {
+            border: 1px solid #9e9e9e;
+            padding: 10px;
+            margin-top: 10px;
+            position: relative;
+            height: 100px;
+        }
+
+        .position-relative-demo .inner {
+            position: relative;
+            top: -10px;   /* קצת למעלה */
+            right: 10px;  /* קצת ימינה */
+            background: #e1bee7;
+            border: 1px solid #6a1b9a;
+            display: inline-block;
+            padding: 5px;
+        }
+
+        .position-absolute-demo .container {
+            position: relative; /* האבא */
+            border: 1px solid #9e9e9e;
+            margin-top: 10px;
+            height: 150px;
+            background: #bbdefb;
+        }
+
+        .position-absolute-demo .abs {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: #ffcdd2;
+            border: 1px solid #c62828;
+            padding: 5px 10px;
+        }
+
+        .position-fixed-demo .fixed-box {
+            position: fixed;
+            bottom: 10px;
+            left: 10px;
+            background: #c8e6c9;
+            border: 1px solid #2e7d32;
+            padding: 8px 12px;
+            font-size: 14px;
+        }
+
+        .note {
+            font-size: 12px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>סיכום שיעור 3 – CSS ומיקום</h1>
+    <p>
+        בדף הזה יש סיכום קצר + דוגמאות ויזואליות ל:
+        <strong>block / inline / inline-block, float, clear, position</strong>.
+    </p>
+
+    <!-- ====================== BLOCK / INLINE ====================== -->
+    <section>
+        <h2>1. תגיות block ו-inline</h2>
+        <p>
+            <strong>Block</strong> – מתחיל שורה חדשה, תופס רוחב מלא (100%), אפשר לקבוע לו
+            <code>width</code> ו-<code>height</code> (לדוגמה: <code>&lt;p&gt;, &lt;div&gt;, &lt;h1&gt;</code>).
+            <br>
+            <strong>Inline</strong> – לא מתחיל שורה חדשה, תופס רק את רוחב התוכן, אי אפשר לקבוע לו רוחב/גובה
+            ישירות (לדוגמה: <code>&lt;a&gt;, &lt;b&gt;, &lt;i&gt;</code>).
+        </p>
+
+        <div class="example block-demo">
+            <!-- דוגמה ל-block -->
+            <p>זה פסקה מספר 1 (block)</p>
+            <p>זה פסקה מספר 2 (block)</p>
+        </div>
+
+        <div class="example inline-demo">
+            <!-- דוגמה ל-inline -->
+            <span>טקסט רגיל:</span>
+            <a href="#">קישור 1 (inline)</a>
+            <a href="#">קישור 2 (inline)</a>
+            <a href="#">קישור 3 (inline)</a>
+        </div>
+    </section>
+
+    <!-- ====================== DISPLAY: BLOCK / INLINE-BLOCK ====================== -->
+    <section>
+        <h2>2. שינוי סוג התצוגה עם <code>display</code></h2>
+        <p>
+            אפשר לשנות ב-CSS את סוג התצוגה:
+            <code>display:block</code>,
+            <code>display:inline</code>,
+            <code>display:inline-block</code> וכו'.
+        </p>
+
+        <div class="example block-links">
+            <!-- a הופכות ל-block -->
+            <a href="#">קישור 1 (display:block)</a>
+            <a href="#">קישור 2 (display:block)</a>
+            <a href="#">קישור 3 (display:block)</a>
+        </div>
+
+        <div class="example inline-block-demo">
+            <!-- inline-block: עומדים אחד ליד השני, אבל אפשר רוחב/גובה -->
+            <div class="ib">קופסה 1 (inline-block, width:45%)</div>
+            <div class="ib">קופסה 2 (inline-block, width:45%)</div>
+        </div>
+    </section>
+
+    <!-- ====================== FLOAT & CLEAR ====================== -->
+    <section>
+        <h2>3. float ו-clear</h2>
+        <p>
+            <strong>float</strong> מוציא את האלמנט מהזרימה הרגילה ומצמיד אותו לצד ימין/שמאל,
+            ושאר התוכן "עוטף" אותו.
+            <br>
+            <strong>clear</strong> אומר לאלמנט הבא "תתחיל אחרי כל הציפות" (לא לידן).
+        </p>
+
+        <div class="example float-demo">
+            <!-- box צפה לצד ימין -->
+            <div class="img-box">
+                תמונה / קופסה<br>צפה (float:right)
+            </div>
+
+            <p>
+                זהו טקסט לדוגמה שנועד להראות איך הטקסט "עוטף" את הקופסה הצפה.
+                ככל שיש יותר טקסט, כך רואים טוב יותר את האפקט של ה-float.
+                אפשר לשנות ב-CSS את הערך ל-<code>float:left</code> ולראות איך זה משפיע.
+            </p>
+
+            <p>
+                שורה נוספת של טקסט כדי לראות את ההבדל בזרימה של הדף
+                כאשר יש אלמנט אחד שצף בצד ימין.
+            </p>
+
+            <!-- אלמנט שמנקה את הציפה -->
+            <div class="clear"></div>
+
+            <p>
+                הפסקה הזו מגיעה אחרי <code>clear:both</code>,
+                ולכן מתחילה מתחת לקופסה הצפה ולא עוטפת אותה.
+            </p>
+        </div>
+    </section>
+
+    <!-- ====================== POSITION: RELATIVE / ABSOLUTE / FIXED ====================== -->
+    <section>
+        <h2>4. position: relative / absolute / fixed</h2>
+        <p>
+            <strong>static</strong> – ברירת מחדל, לפי הזרימה הרגילה של הדף. (לא נראה פה, זה הבסיס)
+            <br>
+            <strong>relative</strong> – האלמנט נשאר במקום הרגיל שלו, אבל אפשר להזיז אותו קצת
+            עם <code>top/right/bottom/left</code>.
+            <br>
+            <strong>absolute</strong> – האלמנט יוצא מהזרימה, ממוקם ביחס לאבא עם
+            <code>position:relative</code> (או למסך אם אין אב כזה).
+            <br>
+            <strong>fixed</strong> – האלמנט "מודבק" למסך, נשאר במקום גם כשגוללים.
+        </p>
+
+        <!-- relative -->
+        <div class="example position-relative-demo">
+            <strong>position: relative</strong>
+            <div class="container">
+                זה האזור הרגיל של האלמנט.
+                <span class="inner">
+                    אני מוזזת קצת למעלה וימינה (relative)
+                </span>
+            </div>
+        </div>
+
+        <!-- absolute -->
+        <div class="example position-absolute-demo">
+            <strong>position: absolute</strong>
+            <div class="container">
+                <div class="abs">
+                    קופסה מוחלטת (absolute)<br>
+                    ממוקמת יחסית לאבא
+                </div>
+                כאן יש רקע כחול – שימי לב שהקופסה "יושבת" מעליו.
+            </div>
+        </div>
+
+        <!-- fixed -->
+        <div class="example position-fixed-demo">
+            <strong>position: fixed</strong>
+            <p>גללי למטה ותראי שהקופסה הירוקה נשארת באותו מקום במסך.</p>
+            <p class="note">אם זה מציק לך בזמן תרגול, אפשר למחוק את הקופסה הזו מה-HTML או מה-CSS.</p>
+            <div class="fixed-box">
+                אני fixed 🟢<br>
+                נשארת כאן גם בגלילה
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>5. סיכום מהיר</h2>
+        <ul>
+            <li><strong>block</strong> – שורה חדשה, רוחב מלא, אפשר width/height.</li>
+            <li><strong>inline</strong> – באותה שורה, רוחב לפי התוכן, בלי width/height.</li>
+            <li><strong>inline-block</strong> – כמו inline אבל אפשר רוחב/גובה.</li>
+            <li><strong>float</strong> – מצמיד אלמנט לצד וגורם לטקסט לעטוף אותו.</li>
+            <li><strong>clear</strong> – גורם לאלמנט להתחיל אחרי הציפות.</li>
+            <li><strong>position: relative</strong> – הזזה קטנה מהמקום הרגיל.</li>
+            <li><strong>position: absolute</strong> – ממוקם ביחס לאבא או למסך, מחוץ לזרימה.</li>
+            <li><strong>position: fixed</strong> – צמוד למסך, נשאר גם בגלילה.</li>
+        </ul>
+    </section>
+
+</body>
+</html>
